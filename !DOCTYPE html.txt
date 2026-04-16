@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClashX7 - Free Fire Tournament</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff4444;
+            --secondary-color: #ff6b6b;
+            --accent-color: #ffd700;
+            --dark-bg: #1a1a1a;
+            --light-bg: #f5f5f5;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        body.dark-mode {
+            background-color: #0a0a0a;
+            color: #f0f0f0;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            width: 100%;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-right {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background: white;
+            transition: 0.3s;
+        }
+
+        .theme-toggle, .admin-btn {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .theme-toggle:hover, .admin-btn:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23ff4444" width="1200" height="600"/><circle fill="%23ff6b6b" cx="200" cy="150" r="80"/><circle fill="%23ffd700" cx="1000" cy="400" r="60"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            animation: fadeInUp 1s ease;
+        }
+
+        .countdown {
+            font-size: 1.2rem;
+            margin: 1rem 0;
+            background: rgba(0,0,0,0.5);
+            padding: 1rem;
+            border-radius: 10px;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(45deg, var(--accent-color), #ffed4a);
+            color: #333;
+            padding: 1rem 2.5rem;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-decoration: none;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 5px 15px rgba(255,215,0,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255,215,0,0.6);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        h2 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Grid Layouts */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        body.dark-mode .card {
+            background: #2a2a2a;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card i {
+            font-size: 3rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        /* Prize Section */
+        .prizes {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .prize-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .prize-card {
+            background: rgba(255,255,255,0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s;
+        }
+
+        .prize-card:hover {
+            transform: scale(1.05);
+        }
+
+        .prize-amount {
+            font-size: 3rem;
+            font-weight: bold;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Leaderboard */
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .leaderboard-table {
+            background: #2a2a2a;
+        }
+
+        .leaderboard-table th {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        .leaderboard-table td {
+            padding: 1rem;
+            border-bottom: 1px solid #ddd;
+        }
+
+        body.dark-mode .leaderboard-table td {
+            border-bottom: 1px solid #444;
+        }
+
+        .leaderboard-table tr:hover {
+            background: #f5f5f5;
+        }
+
+        body.dark-mode .leaderboard-table tr:hover {
+            background: #3a3a3a;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            background: var(--primary-color);
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Tournament Bracket */
+        .bracket {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 2rem;
+            gap: 2rem;
+            overflow-x: auto;
+        }
+
+        .bracket-round {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-around;
+            min-width: 150px;
+        }
+
+        .bracket-match {
+            background: white;
+            border: 2px solid var(--primary-color);
+            border-radius: 5px;
+            padding: 1rem;
+            margin: 0.5rem 0;
+            text-align: center;
+        }
+
+        body.dark-mode .bracket-match {
+            background: #2a2a2a;
+        }
+
+        /* Register Section */
+        .register {
+            background: var(--dark-bg);
+            color: white;
+        }
+
+        body.dark-mode .register {
+            background: #000;
+        }
+
+        .register-form {
+            max-width: 600px;
+            margin: 3rem auto 0;
+            background: rgba(255,255,255,0.05);
+            padding: 2rem;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: bold;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: rgba(255,255,255,0.9);
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: white;
+            box-shadow: 0 0 5px rgba(255,215,0,0.3);
+        }
+
+        /* FAQ Section */
+        .faq-item {
+            background: white;
+            margin: 1rem 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        body.dark-mode .faq-item {
+            background: #2a2a2a;
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
+            transition: 0.3s;
+        }
+
+        body.dark-mode .faq-question {
+            background: linear-gradient(135deg, #3a3a3a, #2a2a2a);
+        }
+
+        .faq-question:hover {
+            background: linear-gradient(135deg, #e8e8e8, #f0f0f0);
+        }
+
+        .faq-answer {
+            padding: 1.5rem;
+            display: none;
+            border-top: 2px solid var(--primary-color);
+        }
+
+        .faq-answer.active {
+            display: block;
+        }
+
+        /* Admin Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+        }
+
+        .modal.show {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+        }
+
+        body.dark-mode .modal-content {
+            background: #2a2a2a;
+            color: white;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            cursor: pointer;
+        }
+
+        /* Testimonials */
+        .testimonial-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        body.dark-mode .testimonial-card {
+            background: #2a2a2a;
+        }
+
+        .testimonial-card img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin-bottom: 1rem;
+        }
+
+        .stars {
+            color: var(--accent-color);
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #111;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        body.dark-mode footer {
+            background: #000;
+        }
+
+        .social-links {
+            margin: 1rem 0;
+        }
+
+        .social-links a {
+            color: white;
+            font-size: 1.5rem;
+            margin: 0 1rem;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .newsletter {
+            margin: 1.5rem 0;
+            display: flex;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            gap: 0.5rem;
+        }
+
+        .newsletter input {
+            flex: 1;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .newsletter button {
+            padding: 0.8rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .newsletter button:hover {
+            background: var(--secondary-color);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(-100%);
+            }
+            to {
+                transform: translateX(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .slide-in {
+            animation: slideIn 0.5s ease;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px;
+                flex-direction: column;
+                background-color: var(--primary-color);
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                padding: 2rem 0;
+                gap: 1.5rem;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-right {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            section {
+                padding: 3rem 1rem;
+            }
+
+            .cta-button {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .leaderboard-table {
+                font-size: 0.9rem;
+            }
+
+            .leaderboard-table th,
+            .leaderboard-table td {
+                padding: 0.5rem;
+            }
+
+            .bracket {
+                flex-direction: column;
+            }
+
+            .newsletter {
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 480px) {
+            header {
+                padding: 0.8rem 0;
+            }
+
+            nav {
+                padding: 0 1rem;
+            }
+
+            .logo {
+                font-size: 1.5rem;
+            }
+
+            .hero {
+                margin-top: 60px;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            h2 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <nav>
+            <div class="logo">🎮 ClashX7</div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#tournament">Tournament</a></li>
+                <li><a href="#leaderboard">Leaderboard</a></li>
+                <li><a href="#prizes">Prizes</a></li>
+                <li><a href="#rules">Rules</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#register">Register</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+            <div class="nav-right">
+                <button class="theme-toggle" onclick="toggleTheme()">🌙</button>
+                <button class="admin-btn" onclick="openAdminPanel()">Admin</button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <h1 class="fade-in-up">⚔️ ClashX7 ⚔️</h1>
+        <p class="fade-in-up">The Ultimate Free Fire Tournament<br>Compete • Dominate • Win Big!</p>
+        <div class="countdown">
+            Tournament Starts In: <span id="countdown"></span>
+        </div>
+        <a href="#register" class="cta-button fade-in-up">Register Now</a>
+    </section>
+
+    <!-- Tournament Info -->
+    <section id="tournament">
+        <h2>Tournament Details</h2>
+        <div class="grid">
+            <div class="card fade-in-up">
+                <i class="fas fa-trophy"></i>
+                <h3>₹50,000 Prize Pool</h3>
+                <p>Win big with our massive prize pool</p>
+            </div>
+            <div class="card fade-in-up">
+                <i class="fas fa-calendar"></i>
+                <h3>25th Dec 2024</h3>
+                <p>Tournament Date</p>
+            </div>
+            <div class="card fade-in-up">
+                <i class="fas fa-users"></i>
+                <h3>128 Teams</h3>
+                <p>4v4 Squad Matches</p>
+            </div>
+            <div class="card fade-in-up">
+                <i class="fas fa-gamepad"></i>
+                <h3>Free Fire Max</h3>
+                <p>Latest version required</p>
+            </div>
+            <div class="card fade-in-up">
+                <i class="fas fa-map"></i>
+                <h3>16 Maps</h3>
+                <p>Various gaming arenas</p>
+            </div>
+            <div class="card fade-in-up">
+                <i class="fas fa-headset"></i>
+                <h3>24/7 Support</h3>
+                <p>Discord & WhatsApp</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Leaderboard -->
+    <section id="leaderboard">
+        <h2>Top Teams Leaderboard</h2>
+        <table class="leaderboard-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Team Name</th>
+                    <th>Wins</th>
+                    <th>Kills</th>
+                    <th>Points</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><div class="rank-badge">1</div></td>
+                    <td>Alpha Legends</td>
+                    <td>12</td>
+                    <td>145</td>
+                    <td>850</td>
+                    <td><span style="color: green;">🔴 Active</span></td>
+                </tr>
+                <tr>
+                    <td><div class="rank-badge">2</div></td>
+                    <td>Phoenix Squad</td>
+                    <td>11</td>
+                    <td>132</td>
+                    <td>790</td>
+                    <td><span style="color: green;">🔴 Active</span></td>
+                </tr>
+                <tr>
+                    <td><div class="rank-badge">3</div></td>
+                    <td>Fire Strikers</td>
+                    <td>10</td>
+                    <td>128</td>
+                    <td>720</td>
+                    <td><span style="color: green;">🔴 Active</span></td>
+                </tr>
+                <tr>
+                    <td><div class="rank-badge">4</div></td>
+                    <td>Shadow Force</td>
+                    <td>9</td>
+                    <td>115</td>
+                    <td>650</td>
+                    <td><span style="color: orange;">🟡 Waiting</span></td>
+                </tr>
+                <tr>
+                    <td><div class="rank-badge">5</div></td>
+                    <td>Thunder Elite</td>
+                    <td>8</td>
+                    <td>102</td>
+                    <td>580</td>
+                    <td><span style="color: orange;">🟡 Waiting</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Tournament Bracket -->
+    <section>
+        <h2>Tournament Bracket</h2>
+        <div class="bracket">
+            <div class="bracket-round">
+                <h4 style="text-align: center; margin-bottom: 1rem;">Round 1</h4>
+                <div class="bracket-match">
+                    <div>Alpha Legends</div>
+                    <div style="color: var(--primary-color); font-weight: bold;">vs</div>
+                    <div>Fire Strikers</div>
+                </div>
+                <div class="bracket-match">
+                    <div>Phoenix Squad</div>
+                    <div style="color: var(--primary-color); font-weight: bold;">vs</div>
+                    <div>Shadow Force</div>
+                </div>
+            </div>
+            <div class="bracket-round">
+                <h4 style="text-align: center; margin-bottom: 1rem;">Semi-Final</h4>
+                <div class="bracket-match">
+                    <div>Winner 1</div>
+                    <div style="color: var(--primary-color); font-weight: bold;">vs</div>
+                    <div>Winner 2</div>
+                </div>
+            </div>
+            <div class="bracket-round">
+                <h4 style="text-align: center; margin-bottom: 1rem;">Final</h4>
+                <div class="bracket-match" style="font-weight: bold;">
+                    <div>Champion</div>
+                    <div style="color: var(--accent-color); font-size: 2rem;">👑</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prizes -->
+    <section id="prizes" class="prizes">
+        <h2>Prize Distribution</h2>
+        <div class="prize-grid">
+            <div class="prize-card">
+                <div class="prize-amount">₹20,000</div>
+                <h4>🥇 1st Place</h4>
+                <p>+ Trophy & Certificate</p>
+            </div>
+            <div class="prize-card">
+                <div class="prize-amount">₹12,000</div>
+                <h4>🥈 2nd Place</h4>
+                <p>+ Certificate</p>
+            </div>
+            <div class="prize-card">
+                <div class="prize-amount">₹8,000</div>
+                <h4>🥉 3rd Place</h4>
+                <p>+ Certificate</p>
+            </div>
+            <div class="prize-card">
+                <div class="prize-amount">₹5,000</div>
+                <h4>4th Place</h4>
+            </div>
+            <div class="prize-card">
+                <div class="prize-amount">₹3,000</div>
+                <h4>5th-8th Place</h4>
+            </div>
+            <div class="prize-card">
+                <div class="prize-amount">₹2,000</div>
+                <h4>Participation</h4>
+                <p>Top 32 teams</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rules Section -->
+    <section id="rules">
+        <h2>Tournament Rules & Regulations</h2>
+        <div class="grid">
+            <div class="card">
+                <i class="fas fa-book"></i>
+                <h3>Eligibility</h3>
+                <p>Players must be 13+ years old with valid Free Fire account</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-shield-alt"></i>
+                <h3>Fair Play</h3>
+                <p>No hacks, glitches, or cheats allowed. Strict penalties</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-users-cog"></i>
+                <h3>Team Composition</h3>
+                <p>4 players per team, max 1 substitute allowed</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-hourglass"></i>
+                <h3>Match Duration</h3>
+                <p>Each match is 15 minutes. Late teams forfeit match</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-microphone-slash"></i>
+                <h3>Communication</h3>
+                <p>Discord voice chat mandatory during matches</p>
+            </div>
+            <div class="card">
+                <i class="fas fa-gavel"></i>
+                <h3>Disqualification</h3>
+                <p>Disrespect or rule violation = immediate removal</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section>
+        <h2>Player Testimonials</h2>
+        <div class="grid">
+            <div class="testimonial-card fade-in-up">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle fill='%23ff4444' cx='50' cy='50' r='50'/%3E%3C/svg%3E" alt="Player">
+                <div class="stars">★★★★★</div>
+                <p>"Best tournament I've ever been part of! Great prizes and fair play."</p>
+                <h4>Rajesh Kumar</h4>
+                <p style="font-size: 0.9rem; color: #999;">Alpha Legends</p>
+            </div>
+            <div class="testimonial-card fade-in-up">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle fill='%23667eea' cx='50' cy='50' r='50'/%3E%3C/svg%3E" alt="Player">
+                <div class="stars">★★★★★</div>
+                <p>"Excellent organization and amazing experience. Can't wait for next tournament!"</p>
+                <h4>Priya Singh</h4>
+                <p style="font-size: 0.9rem; color: #999;">Phoenix Squad</p>
+            </div>
+            <div class="testimonial-card fade-in-up">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle fill='%23764ba2' cx='50' cy='50' r='50'/%3E%3C/svg%3E" alt="Player">
+                <div class="stars">★★★★★</div>
+                <p>"Great support team and smooth matches. Highly recommended!"</p>
+                <h4>Arjun Patel</h4>
+                <p style="font-size: 0.9rem; color: #999;">Fire Strikers</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div style="max-width: 700px; margin: 0 auto;">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How do I register for the tournament?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Simply fill out the registration form with your team details, player UIDs, and contact information. You'll receive confirmation via WhatsApp within 24 hours.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What is the entry fee?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Registration is completely FREE! All you need is a valid Free Fire account for all 4 team members.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>Can I change team members after registration?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Yes, you can make changes up to 24 hours before the tournament starts. Contact our admin team on Discord or WhatsApp.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>What if we don't have 4 players?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>You need minimum 3 players to compete. We recommend having a substitute to avoid issues during the tournament.</p>
+                </div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFAQ(this)">
+                    <span>How will prizes be distributed?</span>
+                    <span>+</span>
+                </div>
+                <div class="faq-answer">
+                    <p>Prizes will be transferred to the team captain's account within 7 days of tournament completion. Bank details will be required at the end.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Register -->
+    <section id="register" class="register">
+        <h2>Register Your Team</h2>
+        <form class="register-form" onsubmit="handleRegistration(event)">
+            <div class="form-group">
+                <label for="teamName">Team Name *</label>
+                <input type="text" id="teamName" name="teamName" required>
+            </div>
+            <div class="form-group">
+                <label for="captainName">Captain Name *</label>
+                <input type="text" id="captainName" name="captainName" required>
+            </div>
+            <div class="form-group">
+                <label for="captainUID">Captain UID *</label>
+                <input type="text" id="captainUID" name="captainUID" placeholder="123456789" required>
+            </div>
+            <div class="form-group">
+                <label for="player2Name">Player 2 Name</label>
+                <input type="text" id="player2Name" name="player2Name">
+            </div>
+            <div class="form-group">
+                <label for="player2UID">Player 2 UID</label>
+                <input type="text" id="player2UID" name="player2UID" placeholder="123456789">
+            </div>
+            <div class="form-group">
+                <label for="player3Name">Player 3 Name</label>
+                <input type="text" id="player3Name" name="player3Name">
+            </div>
+            <div class="form-group">
+                <label for="player3UID">Player 3 UID</label>
+                <input type="text" id="player3UID" name="player3UID" placeholder="123456789">
+            </div>
+            <div class="form-group">
+                <label for="player4Name">Player 4 Name</label>
+                <input type="text" id="player4Name" name="player4Name">
+            </div>
+            <div class="form-group">
+                <label for="player4UID">Player 4 UID</label>
+                <input type="text" id="player4UID" name="player4UID" placeholder="123456789">
+            </div>
+            <div class="form-group">
+                <label for="whatsapp">WhatsApp Number *</label>
+                <input type="tel" id="whatsapp" name="whatsapp" placeholder="98XXXXXXXX" required>
+            </div>
+            <div class="form-group">
+                <label for="discord">Discord ID (Optional)</label>
+                <input type="text" id="discord" name="discord" placeholder="username#1234">
+            </div>
+            <button type="submit" class="cta-button" style="width: 100%; margin-top: 1rem;">Register Team</button>
+        </form>
+    </section>
+
+    <!-- Admin Panel Modal -->
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <button class="close-btn" onclick="closeAdminPanel()">&times;</button>
+            <h2>Admin Login</h2>
+            <div class="form-group">
+                <label for="adminUsername">Username</label>
+                <input type="text" id="adminUsername" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+                <input type="password" id="adminPassword" placeholder="Enter password">
+            </div>
+            <button class="cta-button" style="width: 100%;" onclick="adminLogin()">Login</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <h3>Connect With Us</h3>
+        <div class="social-links">
+            <a href="#" aria-label="Discord" title="Discord"><i class="fab fa-discord"></i></a>
+            <a href="#" aria-label="WhatsApp" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="#" aria-label="Twitter" title="Twitter"><i class="fab fa-twitter"></i></a>
+        </div>
+        
+        <div class="newsletter">
+            <input type="email" placeholder="Enter your email" id="newsletterEmail">
+            <button onclick="subscribeNewsletter()">Subscribe</button>
+        </div>
+
+        <p>&copy; 2024 ClashX7. All rights reserved. | Contact: clashx7official@gmail.com</p>
+        <p style="font-size: 0.9rem; margin-top: 1rem;">
+            <a href="#" style="color: white; text-decoration: none;">Privacy Policy</a> | 
+            <a href="#" style="color: white; text-decoration: none;">Terms & Conditions</a>
+        </p>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+
+        hamburger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+                navLinks.classList.remove('active');
+            });
+        });
+
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in-up');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.card, .prize-card, .register-form, .testimonial-card, .faq-item').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Countdown Timer
+        function updateCountdown() {
+            const targetDate = new Date('2024-12-25').getTime();
+            const now = new Date().getTime();
+            const difference = targetDate - now;
+
+            if (difference > 0) {
+                const days = Math.floor(difference / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((difference % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((difference % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((difference % (1000 * 60)) / 1000);
+
+                document.getElementById('countdown').textContent = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            } else {
+                document.getElementById('countdown').textContent = 'Tournament Started!';
+            }
+        }
+
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Theme Toggle
+        function toggleTheme() {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('theme', document.body.classList.contains('dark-mode') ? 'dark' : 'light');
+            updateThemeButton();
+        }
+
+        function updateThemeButton() {
+            const btn = document.querySelector('.theme-toggle');
+            btn.textContent = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        }
+
+        // Load saved theme
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            updateThemeButton();
+        }
+
+        // FAQ Toggle
+        function toggleFAQ(element) {
+            const answer = element.nextElementSibling;
+            const isActive = answer.classList.contains('active');
+            
+            document.querySelectorAll('.faq-answer').forEach(ans => ans.classList.remove('active'));
+            document.querySelectorAll('.faq-question').forEach(q => q.style.background = '');
+            
+            if (!isActive) {
+                answer.classList.add('active');
+                element.style.background = 'linear-gradient(135deg, #ff4444, #ff6b6b)';
+                element.style.color = 'white';
+            }
+        }
+
+        // Admin Panel
+        function openAdminPanel() {
+            document.getElementById('adminModal').classList.add('show');
+        }
+
+        function closeAdminPanel() {
+            document.getElementById('adminModal').classList.remove('show');
+        }
+
+        function adminLogin() {
+            const username = document.getElementById('adminUsername').value;
+            const password = document.getElementById('adminPassword').value;
+            
+            if (username === 'admin' && password === 'ClashX7@2024') {
+                alert('Login successful! Redirecting to dashboard...');
+                closeAdminPanel();
+            } else {
+                alert('Invalid credentials!');
+            }
+        }
+
+        // Form submission handler
+        function handleRegistration(event) {
+            event.preventDefault();
+            const formData = {
+                teamName: document.getElementById('teamName').value,
+                captainName: document.getElementById('captainName').value,
+                captainUID: document.getElementById('captainUID').value,
+                whatsapp: document.getElementById('whatsapp').value,
+                discord: document.getElementById('discord').value
+            };
+            
+            console.log('Registration Data:', formData);
+            alert('✅ Registration Submitted Successfully!\n\nTeam: ' + formData.teamName + '\n\nWe will contact you on ' + formData.whatsapp + ' soon!');
+            event.target.reset();
+        }
+
+        // Newsletter subscription
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (email) {
+                alert('✅ Thanks for subscribing! Check your email for updates.');
+                document.getElementById('newsletterEmail').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        // Close modal when clicking outside
+        window.addEventListener('click', (event) => {
+            const modal = document.getElementById('adminModal');
+            if (event.target === modal) {
+                closeAdminPanel();
+            }
+        });
+    </script>
+</body>
+</html>
